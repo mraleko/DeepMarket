@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Predictions</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Stock Predictions</h1>
+        </header>
+
+        <div class="disclaimer">
+            <strong>Important Notice</strong>
+            Predictions are generated using historical data and statistical models. They are for informational purposes only and should not be considered investment advice. Past performance does not guarantee future results.
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="ticker-search" class="search-input" placeholder="Enter ticker symbol"
+                autocomplete="off">
+            <button id="go-stock-page" class="search-btn">Search</button>
+        </div>
+
+        <section class="sp500-section">
+            <div class="section-header">
+                <h2 id="stock-title">S&P 500 (^GSPC)</h2>
+                <span id="current-price" class="current-price"></span>
+            </div>
+
+            <div class="time-filters" id="time-filters">
+                <button data-period="1w" class="time-button">1W</button>
+                <button data-period="1m" class="time-button">1M</button>
+                <button data-period="6m" class="time-button active">6M</button>
+                <button data-period="1y" class="time-button">1Y</button>
+                <button data-period="5y" class="time-button">5Y</button>
+                <button data-period="max" class="time-button">Max</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+
+            <div class="prediction-info">
+                <h3 id="prediction-title">S&P 500 Price Forecast</h3>
+                <div id="prediction-value">
+                    <span class="loading">Loading predictions</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="model-features-card">
+            <h2>Methodology</h2>
+            <ol>
+                <li>
+                    <strong>Data Sources</strong>
+                    <ul>
+                        <li>Historical OHLCV data from Yahoo Finance</li>
+                        <li>Technical indicators: 10-day and 20-day moving averages, RSI</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Model</strong>
+                    <ul>
+                        <li>LSTM network trained on 60-day price sequences</li>
+                        <li>Outputs 5-day closing price forecasts</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Training</strong>
+                    <ul>
+                        <li>90/10 train/validation split</li>
+                        <li>Weekly retraining on latest data</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
