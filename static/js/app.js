@@ -84,7 +84,7 @@ function updateStockTitle(ticker, displayName = null) {
         predTitleEl.textContent = `${name} Forecast`;
     }
 
-    document.title = `${name} - Stock Predictions`;
+    document.title = `${name} - DeepMarket`;
 }
 
 
